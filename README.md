@@ -4,6 +4,8 @@ A Raspberry Pi Pico (RP2040) rover that finds a washer of a target color, picks 
 
 Class project, Texas Tech University, November 2026.
 
+<p><img src="img/rover.jpg" alt="The finished rover with its electromagnet arm lowered" width="49%"> <img src="img/rover-arena.jpg" alt="The rover at the magenta bucket in the arena" width="49%"></p>
+
 ## How it works
 
 The firmware is a MicroPython state machine:
@@ -57,16 +59,16 @@ rover_code/
   OverCurrent.py     duty-cycle jam detector
   Color_Sensor.py  Reflectance.py  Ultrasonic.py  IR_Receiver.py
   Servo.py  Electromagnet.py  RGB_LED.py
-  PINS.txt           pin map
-rover_tests/         test01–test23: motors, sensors, calibration, overcurrent sweeps
 docs/
   Overcurrent_Board_Datasheet.pdf   7-page datasheet I wrote for other teams
-cad/                 STL files for printed parts
+img/                 photos
+cad/
+  rover_chassis_assembled.stl   chassis with lid, modeled in Autodesk Fusion
 ```
 
 ## Running it
 
 1. Flash MicroPython to the Pico.
 2. Copy everything in `rover_code/` to the Pico with Thonny.
-3. Run the calibration tests in `rover_tests/` first (color teach, reflectance, ultrasonic, odometry).
+3. Calibrate the sensors first: color (`color_cal2.json`), reflectance (`refl_cal.json`), ultrasonic (`us_cal.json`) and the odometry rates in `TT_Motors.py`. The calibration test scripts are not in this repo yet.
 4. Reset the Pico, then press POWER on the remote to start the mission.
