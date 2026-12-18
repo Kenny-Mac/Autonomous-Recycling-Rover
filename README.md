@@ -64,6 +64,7 @@ docs/
 img/                 photos
 cad/
   rover_chassis_assembled.stl   chassis with lid, modeled in Autodesk Fusion
+  rover_full.3mf                full rover with all parts and colors
 ```
 
 ## Running it
